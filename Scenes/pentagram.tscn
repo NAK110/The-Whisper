@@ -1,0 +1,152 @@
+[gd_scene load_steps=20 format=3 uid="uid://dttkpj3bp7bdj"]
+
+[ext_resource type="Script" uid="uid://ca6fc2tk5dfl5" path="res://Scripts/pentagram.gd" id="1_5nt3j"]
+[ext_resource type="Texture2D" uid="uid://dsehsjqtqcejo" path="res://Package/Package/Pentagram.png" id="1_jkrik"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8h2kv"]
+radius = 19.105
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wivua"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y6je"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g76y0"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la7rl"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3uwa"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eil3n"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfn57"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmp8p"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bd1fp"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n043s"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqo4i"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ril5f"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx33a"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kaxnf"]
+atlas = ExtResource("1_jkrik")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uh4wi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wivua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y6je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g76y0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la7rl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3uwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eil3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfn57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmp8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bd1fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n043s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqo4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ril5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx33a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kaxnf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ounpa"]
+radius = 34.0588
+
+[node name="Pentagram" type="StaticBody2D"]
+script = ExtResource("1_5nt3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8h2kv")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_uh4wi")
+frame_progress = 0.0467743
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="Label" type="Label" parent="DetectionArea"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -3.0
+offset_right = 144.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+text = "E or Space to Interact"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_ounpa")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

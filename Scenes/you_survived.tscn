@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnoy87susept4"]
+
+[ext_resource type="Script" uid="uid://cs50gqplwdu1n" path="res://Scripts/you_survived.gd" id="1_ua4rp"]
+[ext_resource type="AudioStream" uid="uid://dmlcyjn8hcoti" path="res://Soundtrack/five-nights-at-freddys-6-am.mp3" id="2_h3hmh"]
+
+[node name="YouSurvived" type="CanvasLayer" groups=["WinUI"]]
+script = ExtResource("1_ua4rp")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 505.0
+offset_top = 209.0
+offset_right = -546.0
+offset_bottom = -416.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+text = "You Survived"
+
+[node name="Play Again" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 561.0
+offset_top = 289.0
+offset_right = -503.0
+offset_bottom = -328.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play Again"
+
+[node name="Quit" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 584.0
+offset_top = 339.0
+offset_right = -526.0
+offset_bottom = -278.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+
+[node name="HeheYouWin" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_h3hmh")
+autoplay = true
+
+[connection signal="pressed" from="Play Again" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

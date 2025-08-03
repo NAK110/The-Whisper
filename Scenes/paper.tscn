@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://c4iewp3lk8eu7"]
+
+[ext_resource type="Script" uid="uid://dt2clw417c80d" path="res://Scripts/paper.gd" id="1_0hwsa"]
+[ext_resource type="Shader" uid="uid://cop0yabhsecmc" path="res://Scripts/paper.gdshader" id="2_2nfvk"]
+[ext_resource type="Texture2D" uid="uid://cj7m6xjjiudbd" path="res://document2.png" id="3_my3fd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a6fam"]
+shader = ExtResource("2_2nfvk")
+shader_parameter/erase_progress = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rfjr"]
+size = Vector2(13, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmnq0"]
+size = Vector2(48, 47)
+
+[node name="Paper" type="Area2D"]
+position = Vector2(0, -8)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_0hwsa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_a6fam")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_my3fd")
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"layer_section": false,
+"output_section": false,
+"pending_changes": {
+"i_mode": -1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"slice": "",
+"source": ""
+},
+"slice_section": false
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1rfjr")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="Label" type="Label" parent="DetectionArea"]
+visible = false
+offset_left = -21.0
+offset_top = -2.0
+offset_right = 145.0
+offset_bottom = 21.0
+scale = Vector2(0.25, 0.25)
+text = "E or Space to Interact"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("RectangleShape2D_gmnq0")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://chixnk5rj1mxu"]
+
+[ext_resource type="Script" uid="uid://cqld5xfbgwarf" path="res://Scripts/player_health.gd" id="1_al7h7"]
+[ext_resource type="Texture2D" uid="uid://vbbqgmtbkc1g" path="res://Package/Package/Tileset_Large.png" id="2_xgkmg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i3sv"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(0, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u6jj"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(16, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftymc"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(32, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0soab"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(48, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t62bb"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(64, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vednh"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(80, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy3wr"]
+atlas = ExtResource("2_xgkmg")
+region = Rect2(96, 0, 16, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2xcnw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i3sv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u6jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftymc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0soab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t62bb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vednh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy3wr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="HealthGUI" type="Panel" groups=["HealthUI"]]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(16, 14)
+offset_right = 46.0
+offset_bottom = 42.0
+script = ExtResource("1_al7h7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(3, 2.754)
+sprite_frames = SubResource("SpriteFrames_2xcnw")
+centered = false
